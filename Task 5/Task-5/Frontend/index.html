@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShelf | Library Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="#">
+            <span class="brand-icon">B</span>
+            <span>
+                <strong>BookShelf</strong>
+                <small>LIBRARY MANAGER</small>
+            </span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <a class="nav-link active" href="#dashboard">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="#book-form">
+            <span>＋</span> Add a book
+        </a>
+
+        <a class="nav-link" href="#book-list">
+            <span>▤</span> Book collection
+        </a>
+
+        <div class="sidebar-note">
+            <div class="note-icon">✦</div>
+            <strong>Your library, organized.</strong>
+            <p>Manage books, track availability and keep your collection up to date.</p>
+        </div>
+
+        <div class="sidebar-footer">
+            BOOKSHELF <span>•</span> ADMIN PANEL
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / <strong>Dashboard</strong></p>
+                <h1>Library dashboard</h1>
+                <p class="welcome-text">
+                    Welcome back! Here's what's happening in your library.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="api-indicator">
+                    <i></i> API connection
+                </span>
+                <span class="avatar">LB</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total books</p>
+                <strong id="totalBooks">0</strong>
+                <small>Books in your collection</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Available copies</p>
+                <strong id="availableCopiesCount">0</strong>
+                <small>Ready to be borrowed</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">↗</div>
+                <p>Unavailable books</p>
+                <strong id="unavailableBooks">0</strong>
+                <small>Currently out of stock</small>
+            </article>
+
+        </section>
+
+        <!-- ADD / UPDATE BOOK FORM -->
+
+        <section class="panel" id="book-form">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">BOOK DETAILS</span>
+                    <h2 id="formTitle">Add a new book</h2>
+                    <p>Fill in the information to add a book to your collection.</p>
+                </div>
+
+                <span class="heading-symbol">＋</span>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="form-grid">
+
+                    <label>
+                        Book title
+                        <input type="text" id="book_title"
+                            placeholder="Enter book title" required>
+                    </label>
+
+                    <label>
+                        Author name
+                        <input type="text" id="authorName"
+                            placeholder="Enter author name" required>
+                    </label>
+
+                    <label>
+                        Category
+                        <input type="text" id="category"
+                            placeholder="Enter category" required>
+                    </label>
+
+                    <label>
+                        Publisher
+                        <input type="text" id="publisher"
+                            placeholder="Enter publisher" required>
+                    </label>
+
+                    <label>
+                        Price (₹)
+                        <input type="number" id="price"
+                            min="0" step="0.01" placeholder="450" required>
+                    </label>
+
+                    <label>
+                        Total copies
+                        <input type="number" id="total_copies"
+                            min="0" placeholder="10" required>
+                    </label>
+
+                    <label>
+                        Available copies
+                        <input type="number" id="availableCopies"
+                            min="0" placeholder="10" required>
+                    </label>
+
+                </div>
+
+                <div class="form-footer">
+
+                    <p id="formHint">All fields are required.</p>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-quiet"
+                            id="clearButton">
+                            Clear
+                        </button>
+
+                        <button type="submit" class="btn btn-primary"
+                            id="saveButton">
+                            ＋ Add Book
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- BOOK COLLECTION -->
+
+        <section class="panel" id="book-list">
+
+            <div class="panel-heading collection-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h2>Book collection</h2>
+                    <p>Search, filter, edit or remove books from your library.</p>
+                </div>
+
+                <button class="btn btn-primary" id="refreshButton"
+                    type="button">
+                    ↻ Refresh list
+                </button>
+
+            </div>
+
+            <!-- SEARCH SECTION -->
+
+            <div class="filter-area">
+
+                <div class="search-field">
+                    <span>⌕</span>
+                    <input type="number" id="searchId"
+                        placeholder="Search by book ID">
+                    <button type="button" class="btn btn-search"
+                        id="searchIdButton">
+                        Search
+                    </button>
+                </div>
+
+                <div class="search-field">
+                    <span>⌕</span>
+                    <input type="text" id="searchAuthor"
+                        placeholder="Search by author">
+                    <button type="button" class="btn btn-search"
+                        id="searchAuthorButton">
+                        Search
+                    </button>
+                </div>
+
+                <div class="search-field">
+                    <span>⌕</span>
+                    <input type="text" id="searchCategory"
+                        placeholder="Search by category">
+                    <button type="button" class="btn btn-search"
+                        id="searchCategoryButton">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- FILTER BUTTONS -->
+
+            <div class="filter-tabs">
+
+                <button type="button" class="filter-tab selected"
+                    id="allButton">
+                    All books
+                </button>
+
+                <button type="button" class="filter-tab"
+                    id="availableButton">
+                    Available
+                </button>
+
+                <button type="button" class="filter-tab"
+                    id="unavailableButton">
+                    Unavailable
+                </button>
+
+            </div>
+
+            <div id="message" class="message"
+                role="status" aria-live="polite"></div>
+
+            <!-- BOOK TABLE -->
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>BOOK</th>
+                            <th>AUTHOR</th>
+                            <th>CATEGORY</th>
+                            <th>PUBLISHER</th>
+                            <th>PRICE</th>
+                            <th>COPIES</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                Loading books...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span id="resultCount">0 books</span>
+                <span>Manage your collection with care.</span>
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            © 2026 BookShelf Library Manager
+            <span>Powered by Spring Boot REST API</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
